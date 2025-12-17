@@ -1,0 +1,133 @@
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'template-search.css' | asset_url | stylesheet_tag }}
+
+{%- render 'spacing-section' -%}
+
+<div class="template-404 section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="page-header ">
+      <div class="page-header__inner">
+        <h1 class="main-page-title page-title title--page">
+          {{ 'templates.404.subtext' | t }} {{ 'templates.404.title' | t }}
+        </h1>
+      </div>
+    </div>
+    {%- if settings.predictive_search_enabled -%}
+			<predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+		{%- endif -%}
+				{%- if  search.performed and search.results_count == 0 and search.filters == empty -%}
+					<div class="search-wrapper">
+				{% endif %}
+				<form action="{{ routes.search_url }}" method="get" role="search" class="search">
+					<p class="search__form-text">
+            {{ 'templates.404.text' | t }}
+          </p>
+					<div class="search__form-inner">
+						<div class="field">
+							<input
+									class="search__input field__input" 
+									id="Search-In-404" 
+									type="search" 
+									name="q" 
+									value="{{ search.terms | escape }}" 
+									placeholder="{{ 'general.search.placeholder' | t }}"
+									{%- if settings.predictive_search_enabled -%}
+										role="combobox"
+										aria-expanded="false"
+										aria-owns="predictive-search-results-list"
+										aria-controls="predictive-search-results-list"
+										aria-haspopup="listbox"
+										aria-autocomplete="list"
+										autocorrect="off"
+										autocomplete="off"
+										autocapitalize="off"
+										spellcheck="false"
+									{%- endif -%}
+							>
+							<label class="field__label" for="Search-In-Template" placeholder="{{ 'general.search.placeholder' | t }}">{{ 'general.search.placeholder' | t }}</label>
+							<input name="options[prefix]" type="hidden" value="last">
+
+							{%- if settings.predictive_search_enabled -%}
+								<div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+									<div class="predictive-search__loading-state">
+										<svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+											<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+										</svg>
+									</div>
+								</div>
+								<span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+							{%- endif -%}
+						</div>
+						<button class="button button--primary" aria-label="{{ 'general.search.search' | t }}">
+							{{ 'general.search.search' | t }}
+						</button>
+					</div>
+				</form>
+				{%- if  search.performed and search.results_count == 0 and search.filters == empty -%}
+			</div>
+			{% endif %}
+		{%- if settings.predictive_search_enabled -%}
+		</predictive-search>
+		{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "settings": [
+    {
+			"type": "header",
+			"content": "t:sections.all.section-padding.header.content"
+		},
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    }
+  ]
+}
+{% endschema %}
+

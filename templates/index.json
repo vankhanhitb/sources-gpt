@@ -1,0 +1,919 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_ewcWfQ": {
+          "type": "slide",
+          "settings": {
+            "subheading": "Redefine Your Style",
+            "subheading_color": "#ffffff",
+            "subheading_size": 13,
+            "heading": "Discover the latest fashion trends",
+            "heading_color": "#ffffff",
+            "heading_size": 50,
+            "description": "Explore timeless pieces and bold statements designed to inspire confidence and everyday elegance.",
+            "description_color": "#ffffff",
+            "description_size": 16,
+            "text_position": "left-center",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "#",
+            "image": "",
+            "overlay_opacity": 0.1
+          }
+        },
+        "slide_6JEBtc": {
+          "type": "slide",
+          "settings": {
+            "subheading": "Elegance Made Effortless",
+            "subheading_color": "#ffffff",
+            "subheading_size": 13,
+            "heading": "Premium fashion crafted to elevate your look",
+            "heading_color": "#ffffff",
+            "heading_size": 50,
+            "description": "From sleek essentials to statement outfits, find everything you need for a refined wardrobe.",
+            "description_color": "#ffffff",
+            "description_size": 16,
+            "text_position": "left-center",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "#",
+            "image": "",
+            "overlay_opacity": 0.1
+          }
+        }
+      },
+      "block_order": [
+        "slide_ewcWfQ",
+        "slide_6JEBtc"
+      ],
+      "settings": {
+        "full_width": true,
+        "height": "21/9",
+        "enable_autoplay": false,
+        "slide_duration": 5,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "categories_list": {
+      "type": "categories-list",
+      "blocks": {
+        "collection_item_N4Tifc": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "hot-sale",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_T3dk38": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "hoodies-women",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_4Uq3KK": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "jogger-set-men",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_hrjbXV": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "new-arrival",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_9id74M": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "pants-shorts",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_LDYiN7": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "streetwear-women",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        },
+        "collection_item_LyrVDD": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "sweatshirts-women",
+            "image": "",
+            "title": "",
+            "link_custom": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_N4Tifc",
+        "collection_item_T3dk38",
+        "collection_item_4Uq3KK",
+        "collection_item_hrjbXV",
+        "collection_item_9id74M",
+        "collection_item_LDYiN7",
+        "collection_item_LyrVDD"
+      ],
+      "name": "t:sections.categories-list.presets.name",
+      "settings": {
+        "heading": "",
+        "image_ratio": "portrait",
+        "image_fit": "cover",
+        "collections_to_show": 6,
+        "layout_mode": "carousel",
+        "show_arrows": true,
+        "item_per_view": 5,
+        "text_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 0
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "name": "t:sections.featured-products.name",
+      "settings": {
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "show_info": true,
+        "info_subheading": "Fresh drops",
+        "info_heading": "Trending Fashion",
+        "info_heading_size": "h1",
+        "text": "Shop street-inspired looks and everyday essentials designed for comfort",
+        "info_image": "",
+        "show_button": false,
+        "button_style": "primary",
+        "button_label": "Explore Our Store",
+        "button_link": "",
+        "product_list": [
+          "set-winter-clothes-hoodie",
+          "set-winter-clothes-hoodie-women",
+          "set-women-winter-clothes-hoodie",
+          "winter-clothes-hoodie",
+          "women-winter-clothes-hoodie",
+          "fitness-women-sportswear",
+          "women-clothing-summer-trending-knit",
+          "set-winter-tracksuits-suits-women",
+          "women-clothing-summer-trending-knit-copy",
+          "tracksuit-set-ladies-fleece-jogger"
+        ],
+        "columns_mobile": "1",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "image_banner_ENUfhM": {
+      "type": "image-banner",
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "full_width": true,
+        "subheading": "Subheading",
+        "color_subheading": "#ffffff",
+        "color_subheading_mobile": "#121212",
+        "size_subheading": 16,
+        "size_subheading_mobile": 16,
+        "heading": "<p>Some header for your collection</p>",
+        "color_heading": "#ffffff",
+        "color_heading_mobile": "#121212",
+        "size_heading": 50,
+        "size_heading_mobile": 22,
+        "text_information": "Some descriptive text for your collection. For better alignment, it is better to use text in several lines.",
+        "color_textarea": "#ffffff",
+        "color_textarea_mobile": "#121212",
+        "size_textarea": 16,
+        "size_textarea_mobile": 16,
+        "text_align": "left",
+        "show_view_all": true,
+        "button_label": "Shop now",
+        "button_style": "primary",
+        "button_link": "#",
+        "image": "",
+        "image_ratio": "adapt",
+        "opacity_overlay": 0.1,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "blocks": {
+        "rating_cEL8GF": {
+          "type": "rating",
+          "settings": {}
+        },
+        "title_gDQEEH": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "text_RztAmQ": {
+          "type": "text",
+          "settings": {
+            "text": "Text block",
+            "vendor_url": ""
+          }
+        },
+        "price_T8KCqz": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_FF9jzt": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "buy_buttons_8NBdgh": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_quantity": true
+          }
+        }
+      },
+      "block_order": [
+        "rating_cEL8GF",
+        "title_gDQEEH",
+        "text_RztAmQ",
+        "price_T8KCqz",
+        "variant_picker_FF9jzt",
+        "buy_buttons_8NBdgh"
+      ],
+      "settings": {
+        "product_item": "set-women-winter-clothes-hoodie",
+        "heading": "",
+        "heading_size": "h2",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "compare": {
+      "type": "compare",
+      "name": "t:sections.compare-block.presets.name",
+      "settings": {
+        "heading": "Simple to Stunning",
+        "title": "See the style transformation",
+        "text": "Discover how our fashion pieces elevate every look with effortless elegance.",
+        "show_button": false,
+        "button_style": "primary",
+        "button_label": "Explore Our Store",
+        "button_link": "",
+        "image_before": "",
+        "image_after": "",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product_slider": {
+      "type": "product-slider",
+      "blocks": {
+        "product_slide_FnBfnB": {
+          "type": "product_slide",
+          "settings": {
+            "image": "",
+            "product": "set-women-winter-clothes-hoodie",
+            "subheading": "Time’s Running Out!",
+            "color_text": "#282828",
+            "show_subheading_dot": true,
+            "color_dot": "#40b66f",
+            "heading": "Exclusive deals ending soon",
+            "color_heading": "#282828",
+            "heading_size": "h2",
+            "text": "Don’t miss your chance to grab this season’s hottest styles before the offer expires.",
+            "color_description": "#282828"
+          }
+        },
+        "product_slide_RUiUgB": {
+          "type": "product_slide",
+          "settings": {
+            "image": "",
+            "product": "set-winter-clothes-hoodie",
+            "subheading": "Final Hours of the Sale",
+            "color_text": "#282828",
+            "show_subheading_dot": true,
+            "color_dot": "#40b66f",
+            "heading": "Up to 50% off selected collections",
+            "color_heading": "#282828",
+            "heading_size": "h2",
+            "text": "Shop now and refresh your wardrobe with our best designs — before time runs out.",
+            "color_description": "#282828"
+          }
+        },
+        "product_slide_mP4et3": {
+          "type": "product_slide",
+          "settings": {
+            "image": "",
+            "product": "set-winter-clothes-hoodie-women",
+            "subheading": "Limited Edition Release",
+            "color_text": "#282828",
+            "show_subheading_dot": true,
+            "color_dot": "#40b66f",
+            "heading": "Ends in just a few hours",
+            "color_heading": "#282828",
+            "heading_size": "h2",
+            "text": "Own the look before it’s gone. Timeless fashion, available only for a short time.",
+            "color_description": "#282828"
+          }
+        }
+      },
+      "block_order": [
+        "product_slide_FnBfnB",
+        "product_slide_RUiUgB",
+        "product_slide_mP4et3"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "desktop_alignment": "left",
+        "mobile_alignment": "before",
+        "image_fit": "cover",
+        "slide_duration": 5,
+        "show_vendor": true,
+        "show_sku": true,
+        "image_ratio": "square",
+        "image_fit_card": "cover",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "video_banner": {
+      "type": "video-banner",
+      "name": "t:sections.video-banner.presets.name",
+      "settings": {
+        "full_width": true,
+        "color_scheme": "",
+        "subheading": "Subheading",
+        "heading": "<p>Some header for your collection</p>",
+        "heading_size": "h2",
+        "text_information": "Some descriptive text for your collection. For better alignment, it is better to use text in several lines.",
+        "text_align": "left",
+        "show_view_all": true,
+        "button_label": "Shop Now",
+        "button_style": "primary",
+        "button_link": "",
+        "video": "",
+        "video_ratio": "adapt",
+        "video_fit": "cover",
+        "opacity_overlay": 0.1,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    },
+    "countdown": {
+      "type": "countdown",
+      "name": "t:sections.countdown.presets.name",
+      "settings": {
+        "section_type": "with_overlay",
+        "date_picker": "2025-12-01",
+        "time_picker": "00:00",
+        "cursive_date": false,
+        "countdown_block_font": 50,
+        "completed_countdown": "show_text",
+        "countdown_heading": "<p>Header after countdown</p>",
+        "image": "",
+        "opacity_overlay": 0.1,
+        "heading": "Time’s Running Out!",
+        "heading_size": "h2",
+        "text": "Don’t miss your chance to grab this season’s hottest styles before the offer expires.",
+        "show_link": true,
+        "button_label": "Shop now",
+        "button_style": "primary",
+        "button_link": "#",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_fLbTBw": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewbox=\"0 0 24 24\">\n  <path d=\"M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z\"></path>\n</svg>",
+            "heading": "Crafted with Care",
+            "text": "Every piece is made from high-quality fabrics, ensuring comfort, durability, and timeless style."
+          }
+        },
+        "column_4cLjLd": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewbox=\"0 0 24 24\">\n  <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect>\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>\n</svg>",
+            "heading": "Shop with Confidence",
+            "text": "We use top-tier encryption and trusted payment gateways to protect your personal and payment information."
+          }
+        },
+        "column_AATLNU": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewbox=\"0 0 24 24\">\n  <path d=\"M3 7h13v10H3z\"></path>\n  <path d=\"M16 11h5l-2-4h-3z\"></path>\n  <circle cx=\"7.5\" cy=\"17.5\" r=\"1.5\"></circle>\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"1.5\"></circle>\n</svg>",
+            "heading": "Worldwide Delivery",
+            "text": "Get your order quickly with our fast, trackable, and secure global shipping service."
+          }
+        },
+        "column_fkKW6x": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewbox=\"0 0 24 24\">\n  <polyline points=\"1 4 1 10 7 10\"></polyline>\n  <path d=\"M3.51 15a9 9 0 1 0 .49-9l-2 2\"></path>\n</svg>",
+            "heading": "30-Day Easy Returns",
+            "text": "Not satisfied? Return or exchange your order easily within 30 days, no questions asked."
+          }
+        }
+      },
+      "block_order": [
+        "column_fLbTBw",
+        "column_4cLjLd",
+        "column_AATLNU",
+        "column_fkKW6x"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "multicolumn_to_show": 4,
+        "image_width": "medium",
+        "object_fit": "cover",
+        "swipe_on_mobile": true,
+        "text_position": true,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_pPg3ft": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Join our fashion circle"
+          }
+        },
+        "heading_KmVUq8": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Elevate Your Everyday Look</p>",
+            "heading_size": "h1"
+          }
+        },
+        "text_FybADx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover clean lines, bold details, and timeless pieces designed for effortless confidence.</p>"
+          }
+        },
+        "button_zzAwpA": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Now",
+            "button_link": "#",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_pPg3ft",
+        "heading_KmVUq8",
+        "text_FybADx",
+        "button_zzAwpA"
+      ],
+      "settings": {
+        "color_scheme": "scheme-5",
+        "full_width": true,
+        "margin_top": 0,
+        "margin_bottom": 60,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "brands": {
+      "type": "brands",
+      "blocks": {
+        "column_H3FiMc": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_PxHRB4": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_mV3ihz": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_8hyYWH": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_YgMQrt": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_76tEmV": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 120,
+            "brand_link": ""
+          }
+        },
+        "column_VdNN9N": {
+          "type": "column",
+          "settings": {
+            "image_1": "",
+            "image_width": 60,
+            "brand_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_H3FiMc",
+        "column_PxHRB4",
+        "column_mV3ihz",
+        "column_8hyYWH",
+        "column_YgMQrt",
+        "column_76tEmV",
+        "column_VdNN9N"
+      ],
+      "name": "t:sections.brands.name",
+      "settings": {
+        "color_scheme": "",
+        "border_top": false,
+        "border_bottom": false,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 100
+      }
+    },
+    "product_markers": {
+      "type": "product-markers",
+      "blocks": {
+        "product_markers_item_J8UGrA": {
+          "type": "product_markers_item",
+          "settings": {
+            "product_id": "set-autumn-sportswear",
+            "position_x": 17,
+            "position_y": 29,
+            "tooltip_open_position": "to-right"
+          }
+        },
+        "product_markers_item_ajgxfM": {
+          "type": "product_markers_item",
+          "settings": {
+            "product_id": "set-winter-clothes-hoodie",
+            "position_x": 35,
+            "position_y": 44,
+            "tooltip_open_position": "to-left"
+          }
+        },
+        "product_markers_item_GdPdcV": {
+          "type": "product_markers_item",
+          "settings": {
+            "product_id": "set-women-winter-clothes-hoodie",
+            "position_x": 57,
+            "position_y": 54,
+            "tooltip_open_position": "to-left"
+          }
+        },
+        "product_markers_item_JhJHTM": {
+          "type": "product_markers_item",
+          "settings": {
+            "product_id": "set-winter-clothes-hoodie-women",
+            "position_x": 71,
+            "position_y": 7,
+            "tooltip_open_position": "to-left"
+          }
+        }
+      },
+      "block_order": [
+        "product_markers_item_J8UGrA",
+        "product_markers_item_ajgxfM",
+        "product_markers_item_GdPdcV",
+        "product_markers_item_JhJHTM"
+      ],
+      "name": "t:sections.product_markers.name",
+      "settings": {
+        "color_scheme": "",
+        "full_width": true,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "image": "",
+        "main_image_ratio": "adapt",
+        "image_ratio": "portrait",
+        "image_fit": "cover",
+        "show_vendor": true,
+        "show_sku": false,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product_promo": {
+      "type": "product-promo",
+      "blocks": {
+        "column_jrXgy3": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "image_size": "cover",
+            "opacity_overlay": 0.1,
+            "background_color": "#cccccc",
+            "product": "luxury-crew-neck-sweatshirts",
+            "subheading": "Your Next Outfit Awaits",
+            "color_text": "#ffffff",
+            "show_subheading_dot": false,
+            "color_dot": "#40b66f",
+            "heading": "New collection now",
+            "color_heading": "#ffffff",
+            "heading_size": "h2",
+            "text": "Discover clean lines, bold details, and timeless pieces designed for effortless confidence.",
+            "color_description": "#ffffff",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "shopify://collections/streetwear-women"
+          }
+        }
+      },
+      "block_order": [
+        "column_jrXgy3"
+      ],
+      "name": "t:sections.product-promo.name",
+      "settings": {
+        "color_scheme": "",
+        "columns_per_row": "1",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 0
+      }
+    },
+    "testimonial": {
+      "type": "testimonial",
+      "blocks": {
+        "slide_pixKVJ": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Absolutely Love It!",
+            "text": "The quality exceeded my expectations. Every piece feels luxurious yet comfortable.",
+            "author_date": "— Emily Nguyen",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_jCtpHx": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "My Go-To Brand",
+            "text": "I’ve never felt more confident. Their designs fit perfectly and look stunning.",
+            "author_date": "— Sarah Le",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_zHxUkr": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Worth Every Penny",
+            "text": "Beautiful fabric, flawless fit, and delivered fast. I’ll definitely shop again.",
+            "author_date": "— Jessica Tran",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_NCJG4n": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Stylish and Comfortable",
+            "text": "Finally found outfits that look amazing and feel great all day long. Ah so cool!",
+            "author_date": "— Maria Pham",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_xpcr7e": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Exceeded My Expectations",
+            "text": "The clothes look even better in person — premium quality and great attention to detail.",
+            "author_date": "— Lucas Minh",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_ncdc9y": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Perfect for Every Occasion",
+            "text": "From work to weekends, every piece feels elegant and effortless. I happy with your service.",
+            "author_date": "— Mina Anh",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        },
+        "slide_6QMVjw": {
+          "type": "slide",
+          "settings": {
+            "stars_count": 5,
+            "heading": "Simply Beautiful!",
+            "text": "I happy with your service. I get compliments every time I wear their clothes. Totally in love!",
+            "author_date": "— Peter Nguyen",
+            "author_verified": "Verified Buyer",
+            "author_image": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_pixKVJ",
+        "slide_jCtpHx",
+        "slide_zHxUkr",
+        "slide_NCJG4n",
+        "slide_xpcr7e",
+        "slide_ncdc9y",
+        "slide_6QMVjw"
+      ],
+      "name": "Testimonial",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Our customers tell !",
+        "heading_size": "h2",
+        "border_radius": 10,
+        "image_position": "bottom",
+        "slider_view": 4.2,
+        "slider_view_mobile": 1.2,
+        "slider_gap": 20,
+        "slider_gap_mobile": 20,
+        "arrow_show_desktop": true,
+        "arrow_show_mobile": false,
+        "button": "View all",
+        "button_url": "",
+        "margin_top": 80,
+        "margin_bottom": 80,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "best_sell_products": {
+      "type": "best-sell-products",
+      "name": "t:sections.best-sell-product.name",
+      "settings": {
+        "heading": "Featured Product",
+        "product_list": [
+          "set-winter-tracksuits-suits-women",
+          "set-womens-autumn-sportswear",
+          "tracksuit-set-ladies-fleece-jogger",
+          "women-s-casual-autumn-sportswear",
+          "women-winter-clothes-hoodie",
+          "set-autumn-sportswear"
+        ],
+        "show_arrows": true,
+        "auto_play": false,
+        "item_per_view": 5,
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "name": "Image with text",
+      "settings": {
+        "color_scheme": "",
+        "image_1": "shopify://shop_images/image-with-text-l.png",
+        "image_2": "shopify://shop_images/image-with-text-r.png",
+        "subheading": "Vailua Collection",
+        "title": "Better for the planet",
+        "heading_size": "h2",
+        "text": "<p>Committed to sustainability from the ground up. From recycled packaging, fibers, and even earth-inspired prints. Because we think swimwear should help clean up our waters, not pollute them.</p>",
+        "button_label": "Read more",
+        "button_link": "",
+        "image_position": "left",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "featured_blog": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "color_scheme_card": "",
+        "subheading": "",
+        "heading": "Latest Articles",
+        "heading_size": "h2",
+        "post_layout": "grid",
+        "image_width": "small",
+        "image_fit": "contain",
+        "icon_background": "background-2",
+        "blog": "news",
+        "post_limit": 3,
+        "post_limit_mobile": 3,
+        "show_image": true,
+        "show_tags": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "show_view_all": false,
+        "show_view_all_mobile": true,
+        "button_label": "Blog Post",
+        "button_style": "primary",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "slideshow",
+    "categories_list",
+    "featured_products",
+    "image_banner_ENUfhM",
+    "featured_product",
+    "compare",
+    "product_slider",
+    "video_banner",
+    "countdown",
+    "multicolumn",
+    "rich_text",
+    "brands",
+    "product_markers",
+    "product_promo",
+    "testimonial",
+    "best_sell_products",
+    "image_with_text",
+    "featured_blog"
+  ]
+}

@@ -1,0 +1,216 @@
+{{ 'section-image-with-text.css' | asset_url | stylesheet_tag }}
+
+{%- render "spacing-section" -%}
+
+<section class="image-with-text section-{{ section.id }}-padding color-{{ section.settings.color_scheme }}" data-section-id="{{ section.id }}">
+  <div class="image-with-text__container container{% if section.settings.image_position == 'right' %} image-right{% endif %}">
+    <div class="column column--half">
+      <div class="image-with-text__media">
+        {% if section.settings.image_1 != blank %}
+          <div class="image-overlap__image image-overlap__image-1">
+            {% comment %} {{ section.settings.image_1 | image_tag: loading: 'lazy', class: 'image-with-text__img', widths: '320, 480, 640, 960, 1280', sizes: '(max-width: 749px) 100vw, 417px' }} {% endcomment %}
+            <img
+              class="image-with-text__img"
+              srcset="
+                {%- if section.settings.image_1.width >= 375 -%}{{ section.settings.image_1 | image_url: width: '375x' }} 375w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 750 -%}{{ section.settings.image_1 | image_url: width: '750x' }} 750w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 1296 -%}{{ section.settings.image_1 | image_url: width: '1296x' }} 1296w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 1500 -%}{{ section.settings.image_1 | image_url: width: '1500x' }} 1500w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 1780 -%}{{ section.settings.image_1 | image_url: width: '1780x' }} 1780w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 2000 -%}{{ section.settings.image_1 | image_url: width: '2000x' }} 2000w,{%- endif -%}
+                {%- if section.settings.image_1.width >= 2800 -%}{{ section.settings.image_1 | image_url: width: '2800x' }} 2800w{%- endif -%}
+              "
+              src="{{ section.settings.image_1 | image_url: width: '1200x' }}"
+              loading="lazy"
+              alt="{{ section.settings.image.alt | escape }}"
+              width="{{ section.settings.image_1.width }}"
+              fetchpriority="high"
+              height="{{ section.settings.image_1.width | divided_by: section.settings.image_1.aspect_ratio }}"
+            >
+          </div>
+        {% else %}
+          <div class="image-with-text__placeholder image-with-text__placeholder-1" aria-hidden="true"></div>
+        {% endif %}
+        {% if section.settings.image_2 != blank %}
+          <div class="image-overlap__image image-overlap__image-2">
+            {% comment %} {{ section.settings.image_2 | image_tag: loading: 'lazy', class: 'image-with-text__img', widths: '320, 480, 640, 960, 1280', sizes: '(max-width: 749px) 100vw, 417px' }} {% endcomment %}
+            <img
+              class="image-with-text__img"
+              srcset="
+                {%- if section.settings.image_2.width >= 375 -%}{{ section.settings.image_2 | image_url: width: '375x' }} 375w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 750 -%}{{ section.settings.image_2 | image_url: width: '750x' }} 750w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 1296 -%}{{ section.settings.image_2 | image_url: width: '1296x' }} 1296w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 1500 -%}{{ section.settings.image_2 | image_url: width: '1500x' }} 1500w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 1780 -%}{{ section.settings.image_2 | image_url: width: '1780x' }} 1780w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 2000 -%}{{ section.settings.image_2 | image_url: width: '2000x' }} 2000w,{%- endif -%}
+                {%- if section.settings.image_2.width >= 2800 -%}{{ section.settings.image_2 | image_url: width: '2800x' }} 2800w{%- endif -%}
+              "
+              src="{{ section.settings.image_2 | image_url: width: '1200x' }}"
+              loading="lazy"
+              alt="{{ section.settings.image.alt | escape }}"
+              width="{{ section.settings.image_2.width }}"
+              fetchpriority="high"
+              height="{{ section.settings.image_2.width | divided_by: section.settings.image_2.aspect_ratio }}"
+            >
+          </div>
+        {% else %}
+          <div class="image-with-text__placeholder image-with-text__placeholder-2" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="column column--half">
+      <div class="image-with-text__content">
+        {% if section.settings.subheading != blank %}
+          <p class="image-with-text__subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="image-with-text__title {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <div class="image-with-text__text rte">{{ section.settings.text }}</div>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <a class="button button--primary image-with-text__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "class": "scroll-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "t:sections.all.image.label_1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:sections.all.image.label_2"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label",
+      "default": "Vailua Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.all.heading.label",
+      "default": "Better for the planet"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.heading_size.label",
+      "default": "h2",
+      "options": [
+        {"value": "h4", "label": "t:sections.all.heading_size.options__1.label"},
+        {"value": "h3", "label": "t:sections.all.heading_size.options__2.label"},
+        {"value": "h2", "label": "t:sections.all.heading_size.options__3.label"},
+        {"value": "h1", "label": "t:sections.all.heading_size.options__4.label"},
+        {"value": "h0", "label": "t:sections.all.heading_size.options__5.label"}
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "<p>Committed to sustainability from the ground up. From recycled packaging, fibers, and even earth-inspired prints. Because we think swimwear should help clean up our waters, not pollute them.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "Read more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.all.button.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.all.image.position.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left", 
+          "label": "t:sections.all.image.position.options__1.label"
+        },
+        {
+          "value": "right", 
+          "label": "t:sections.all.image.position.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}
+
+

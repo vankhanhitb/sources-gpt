@@ -1,0 +1,89 @@
+.cart-drawer-products-recommendation__container {
+  padding-block: 2rem;
+  padding-inline: 1.5rem;
+  padding-block-start: 1rem;
+}
+
+.cart-drawer-products-recommendation .product-parameters {
+  display: none;
+}
+
+.cart-drawer-products-recommendation__header {
+  border-top: 0.1rem solid rgb(var(--color-button-border), .1);
+}
+
+.cart-drawer-products-recommendation__header .h6 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: rgb(var(--color-foreground-title));
+  margin: 0;
+  padding: 1.5rem 1.6rem 1rem;
+}
+
+.cart-drawer-products-recommendation .card__title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+@media screen and (min-width: 1200px) {
+  .cart-drawer-products-recommendation .card-wrapper:hover .card__link-button {
+    transform: translateY(0);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .cart-drawer-products-recommendation .card-wrapper:hover .card__link {
+    opacity: 1;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .cart-drawer-products-recommendation:hover .card__link {
+    opacity: 1;
+  }
+
+  .cart-drawer-products-recommendation:hover .card__link-button {
+    transform: translateY(0);
+  }
+
+  .cart-drawer-products-recommendation:hover .card__link-icon {
+    transform: translate(-50%) translateY(0);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cart-drawer-products-recommendation.quickview--hover:hover .card-wrapper__image {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cart-drawer-products-recommendation.quickview--hover:hover .placeholder-svg {
+    transform: scale(1);
+  }
+
+  .cart-drawer-products-recommendation.quickview--hover:hover .media.media--hover-effect>img:first-child:not(:only-of-type) {
+    opacity: 0;
+    transform: scale(1);
+    transition:
+      transform var(--duration-long) ease,
+      opacity var(--duration-default);
+  }
+
+  .cart-drawer-products-recommendation.quickview--hover:hover .media.media--hover-effect>img+img {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform var(--duration-long) ease,
+      opacity var(--duration-default);
+  }
+
+  .cart-drawer-products-recommendation.quickview--hover:hover .media.media--hover-effect>img {
+    transform: scale(1);
+    transition:
+      transform var(--duration-long) ease,
+      opacity var(--duration-default);
+  }
+}

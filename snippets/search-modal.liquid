@@ -1,0 +1,161 @@
+<div class="search__modal search__modal--hidden">
+  {%- if settings.show_items
+    and settings.product_list != blank
+    or settings.show_collection_card
+    and settings.collection_list != blank
+  -%}
+    <div class="search__items">
+      {% if settings.show_collection_card and settings.collection_list != blank %}
+        <div class="search__categories">
+          <div class="search__categories-wrapper">
+            <ul class="search__categories-list list-unstyled" role="list">
+              {%- for collection in settings.collection_list -%}
+                <li class="search__categories-item">
+                  <a
+                    class="search__categories-link h4"
+                    {% if collection.all_products_count > 0 %}
+                      href="{{ collection.url }}"
+                    {% endif %}
+                  >
+                    {{ collection.title }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+      {% if settings.show_items and settings.product_list != blank %}
+        <ul class="search__items-list featured-products__products-list--horizontal list-unstyled">
+          {%- for product in settings.product_list -%}
+            <li class="search__items-item featured-products__products-item--horizontal">
+              <a
+                href="{{ product.url }}"
+                class="search__items-link link link--text"
+                tabindex="-1"
+              >
+                {%- if product.featured_media != blank -%}
+                  <img
+                    class="search__items-image"
+                    src="{{ product.featured_media | image_url: width: 150 }}"
+                    alt="{{ product.featured_media.alt }}"
+                    width="50"
+                    height="auto"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                <div class="search__items-content">
+                  {%- if settings.show_vendor -%}
+                    <span class="visually-hidden subtitle">
+                      {{- 'accessibility.vendor' | t -}}
+                    </span>
+                    <div class="search__items-vendor caption-with-letter-spacing subtitle">
+                      {{ product.vendor }}
+                    </div>
+                  {%- endif -%}
+                  <p class="search__items-heading h5">
+                    {{ product.title }}
+                  </p>
+                  {%- if settings.show_price -%}
+                    {% render 'price', product: product, use_variant: true %}
+                  {%- endif -%}
+                </div>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {% endif %}
+      {%- if settings.items_link.url != blank -%}
+        <a
+          href="{{ settings.items_link }}"
+          class="search__article-button button button--simple"
+          aria-label="{{ 'sections.header.shop_all' | t }}"
+        >
+          <span>{{ 'sections.header.shop_all' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {% endif %}
+  {%- if settings.show_articles and settings.blog.articles != blank -%}
+    <div class="search__articles">
+      <div class="search__subtitle subtitle">
+        {{ 'sections.header.popular_articles' | t }}
+      </div>
+      <div class="search__articles-list">
+        {%- for article in settings.blog.articles limit: 3 -%}
+          <div class="header__article">
+            {% render 'article-card-small',
+              blog: settings.blog,
+              article: article,
+              show_image: settings.show_image,
+              show_date: settings.show_date,
+              show_author: false
+            %}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if settings.blog_link.url != blank -%}
+        <a
+          href="{{ settings.blog_link }}"
+          class="search__article-button button button--simple"
+          aria-label="{{ 'sections.header.read_all' | t }}"
+        >
+          <span>{{ 'sections.header.read_all' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {% endif %}
+  {% if settings.show_search_block %}
+    <div class="search__block color-background-1 search__block--{{ settings.search_color_scheme }}">
+      {% if settings.search_image != blank %}
+        {%- capture sizes -%}
+					(min-width: 1700px) 1700px, (min-width: 1420px) 1420px, (min-width: 1100px) 1100px, (min-width: 710px) 710px, calc(100vw - 30px)
+				{%- endcapture -%}
+        {{
+          settings.search_image
+          | image_url: width: settings.search_image.width
+          | image_tag:
+            loading: 'lazy',
+            sizes: sizes,
+            widths: '360, 550, 710, 1100, 1420, 1700, 1920',
+            width: settings.search_image.width,
+            class: 'search__block-image'
+        }}
+      {%- endif -%}
+      {% if settings.search_heading != blank %}
+        <div class="search__heading h4">
+          {{ settings.search_heading }}
+        </div>
+      {%- endif -%}
+      {% if settings.search_text != blank or settings.search_text_accent != blank %}
+        <div class="search__text-wrapper">
+          {% if settings.search_text != blank %}
+            <span class="search__text">
+              {{ settings.search_text }}
+            </span>
+          {%- endif -%}
+          {% if settings.search_text_accent != blank %}
+            <span class="search__text search__text--accent">
+              {{ settings.search_text_accent }}
+            </span>
+          {%- endif -%}
+        </div>
+        {%- if settings.button_label_search != blank -%}
+          <a
+            {% if settings.button_link.url != blank %}
+              href="{{ settings.button_link }}"
+            {% endif %}
+            class="button button--{{ settings.button_style_search }}"
+            {% if settings.button_link.url == blank %}
+              aria-disabled="true"
+            {% endif %}
+          >
+            <span>
+              {{ settings.button_label_search | escape }}
+            </span>
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {% endif %}
+</div>

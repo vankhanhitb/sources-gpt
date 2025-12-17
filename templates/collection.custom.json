@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "dark",
+        "layout": "overlay",
+        "image": "featured_image",
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "opacity_overlay": 0,
+        "opacity_overlay_mobile": 0.7,
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "settings": {
+        "full_width": true,
+        "color_scheme": "background-1",
+        "subheading": "Subheading",
+        "heading": "<p>Some header for your collection<\/p>",
+        "heading_size": "medium",
+        "text_information": "Some descriptive text for your collection. For better alignment, it is better to use text in several lines.",
+        "text_align": "left",
+        "show_view_all": true,
+        "button_label": "Shop now",
+        "button_style": "primary",
+        "button_link": "",
+        "image_ratio": "adapt",
+        "opacity_overlay": 0.5,
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 15,
+        "columns_mobile": "1",
+        "image_ratio": "square",
+        "image_fit": "cover",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_desc": false,
+        "show_sku": false,
+        "enable_filtering": true,
+        "enable_sorting": true,
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "image_banner",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,238 @@
+{%- liquid
+  assign body_font_ligh = settings.type_body_font | font_modify: 'weight', '300'
+  assign body_font_regular = settings.type_body_font | font_modify: 'weight', '400'
+  assign body_font_medium = settings.type_body_font | font_modify: 'weight', '500'
+  assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+  assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+  assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+  assign heading_font_italic = settings.type_header_font | font_modify: 'style', 'italic'
+%}
+
+{% style %}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {{ settings.type_header_font | font_face: font_display: 'swap' }}
+  {{ settings.type_header_font | font_face: font_display: 'swap' }}
+  {{ settings.type_button_font | font_face: font_display: 'swap' }}
+  {{ settings.type_header_font_card | font_face: font_display: 'swap' }}
+  {{ body_font_ligh | font_face: font_display: 'swap' }}
+  {{ body_font_regular | font_face: font_display: 'swap' }}
+  {{ body_font_medium | font_face: font_display: 'swap' }}
+  {{ body_font_bold | font_face: font_display: 'swap' }}
+  {{ body_font_italic | font_face: font_display: 'swap' }}
+  {{ heading_font_italic | font_face: font_display: 'swap' }}
+  {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+
+  {% for scheme in settings.color_schemes -%}
+    {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
+    {% if forloop.index == 1 -%}
+      :root,
+    {%- endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
+    {% if scheme.settings.background_gradient != empty %}
+      --gradient-background: {{ scheme.settings.background_gradient }};
+    {% else %}
+      --gradient-background: {{ scheme.settings.background }};
+    {% endif %}
+
+    {% liquid
+      assign background_color = scheme.settings.background
+      assign background_color_brightness = background_color | color_brightness
+      if background_color_brightness <= 26
+        assign background_color_contrast = background_color | color_lighten: 50
+      elsif background_color_brightness <= 65
+        assign background_color_contrast = background_color | color_lighten: 5
+      else
+        assign background_color_contrast = background_color | color_darken: 25
+      endif
+    %}
+
+    --color-foreground: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
+    --color-background-contrast: {{ background_color_contrast.red }},{{ background_color_contrast.green }},{{ background_color_contrast.blue }};
+    --color-foreground-secondary: {{ scheme.settings.secondary_text.red }}, {{ scheme.settings.secondary_text.green }}, {{ scheme.settings.secondary_text.blue }};
+    --color-shadow: {{ scheme.settings.shadow.red }},{{ scheme.settings.shadow.green }},{{ scheme.settings.shadow.blue }};
+
+    --color-foreground-title: {{ scheme.settings.title.red }}, {{ scheme.settings.title.green }}, {{ scheme.settings.title.blue }};
+    --dot-background-color: {{ scheme.settings.title.red }}, {{ scheme.settings.title.green }}, {{ scheme.settings.title.blue }};
+
+    --color-button: {{ scheme.settings.button.red }},{{ scheme.settings.button.green }},{{ scheme.settings.button.blue }};
+    --color-base-outline-button-labels: {{ scheme.settings.button_label.red }},{{ scheme.settings.button_label.green }},{{ scheme.settings.button_label.blue }};
+    --color-button-text: {{ scheme.settings.button_label.red }},{{ scheme.settings.button_label.green }},{{ scheme.settings.button_label.blue }};
+    --color-button-text-hover: {{ scheme.settings.button_label_hover.red }},{{ scheme.settings.button_label_hover.green }},{{ scheme.settings.button_label_hover.blue }};
+    --color-button-hover: {{ scheme.settings.button_hover.red }},{{ scheme.settings.button_hover.green }},{{ scheme.settings.button_hover.blue }};
+    --color-button-border: {{ scheme.settings.button_border.red }},{{ scheme.settings.button_border.green }},{{ scheme.settings.button_border.blue }};
+    --color-button-border-hover: {{ scheme.settings.button_border_hover.red }},{{ scheme.settings.button_border_hover.green }},{{ scheme.settings.button_border_hover.blue }};
+
+    --color-button-secondary: {{ scheme.settings.secondary_button.red }},{{ scheme.settings.secondary_button.green }},{{ scheme.settings.secondary_button.blue }};
+    --color-button-secondary-text: {{ scheme.settings.secondary_button_label.red }},{{ scheme.settings.secondary_button_label.green }},{{ scheme.settings.secondary_button_label.blue }};
+    --color-secondary-button-border: {{ scheme.settings.secondary_button_border.red }},{{ scheme.settings.secondary_button_border.green }},{{ scheme.settings.secondary_button_border.blue }};
+    --color-secondary-button-border-hover: {{ scheme.settings.secondary_button_border_hover.red }},{{ scheme.settings.secondary_button_border_hover.green }},{{ scheme.settings.secondary_button_border_hover.blue }};
+    --color-button-secondary-text-hover: {{ scheme.settings.secondary_button_label_hover.red }},{{ scheme.settings.secondary_button_label_hover.green }},{{ scheme.settings.secondary_button_label_hover.blue }};
+    --color-button-secondary-hover: {{ scheme.settings.secondary_button_hover.red }},{{ scheme.settings.secondary_button_hover.green }},{{ scheme.settings.secondary_button_hover.blue }};
+
+    --color-button-tertiary: {{ scheme.settings.button_tertiary.red }},{{ scheme.settings.button_tertiary.green }},{{ scheme.settings.button_tertiary.blue }};
+    --color-button-tertiary-hover: {{ scheme.settings.button_tertiary_hover.red }},{{ scheme.settings.button_tertiary_hover.green }},{{ scheme.settings.button_tertiary_hover.blue }};
+    --color-button-tertiary-text: {{ scheme.settings.button_tertiary_label.red }},{{ scheme.settings.button_tertiary_label.green }},{{ scheme.settings.button_tertiary_label.blue }};
+    --color-button-tertiary-text-hover: {{ scheme.settings.button_tertiary_label_hover.red }},{{ scheme.settings.button_tertiary_label_hover.green }},{{ scheme.settings.button_tertiary_label_hover.blue }};
+    --color-button-tertiary-border: {{ scheme.settings.button_tertiary_border.red }},{{ scheme.settings.button_tertiary_border.green }},{{ scheme.settings.button_tertiary_border.blue }};
+    --color-button-tertiary-border-hover: {{ scheme.settings.button_tertiary_border_hover.red }},{{ scheme.settings.button_tertiary_border_hover.green }},{{ scheme.settings.button_tertiary_border_hover.blue }};
+    
+    --color-link: {{ scheme.settings.link.red }},{{ scheme.settings.link.green }},{{ scheme.settings.link.blue }};
+    --alpha-link: 0.5;
+
+    --alpha-button-background: 1;
+    --alpha-button-border: 1;
+    --color-overlay-background: {{ scheme.settings.colors_background_overlay.red }},{{ scheme.settings.colors_background_overlay.green }},{{ scheme.settings.colors_background_overlay.blue }};
+    --color-social: var(--color-foreground-title);
+    --color-placeholder-input: 0, 0, 0;
+    --alpha-placeholder-input: 0.5;
+    --color-subheading-dot: var(--dot-background-color);
+    --color-background-card-dark: 246, 246, 246;
+    --color-accent: {{ scheme.settings.colors_accent.red }},{{ scheme.settings.colors_accent.green }},{{ scheme.settings.colors_accent.blue }};
+
+    --color-background-input: {{ scheme.settings.input_background.red }},{{ scheme.settings.input_background.green }},{{ scheme.settings.input_background.blue }};
+    --color-border-input: {{ scheme.settings.input_border.red }},{{ scheme.settings.input_border.green }},{{ scheme.settings.input_border.blue }};
+    --color-border-input-hover: {{ scheme.settings.input_hover_border.red }},{{ scheme.settings.input_hover_border.green }},{{ scheme.settings.input_hover_border.blue }};
+    
+    --color-badge-foreground: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
+    --color-badge-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
+    --color-badge-border: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
+
+    --color-card-background: {{ scheme.settings.card_background.red }},{{ scheme.settings.card_background.green }},{{ scheme.settings.card_background.blue }};
+    --color-card-text: {{ scheme.settings.card_text.red }},{{ scheme.settings.card_text.green }},{{ scheme.settings.card_text.blue }};
+    --color-card-title: {{ scheme.settings.card_title.red }},{{ scheme.settings.card_title.green }},{{ scheme.settings.card_title.blue }};
+    --color-sale-price: {{ scheme.settings.sale_price_color.red }},{{ scheme.settings.sale_price_color.green }},{{ scheme.settings.sale_price_color.blue }};
+    
+    --payment-terms-background-color: rgb({{ scheme.settings.background.rgb }});
+  }
+  {% endfor %}
+
+  {{ scheme_classes | prepend: 'body' }} {
+    color: rgba(var(--color-foreground));
+    background: rgb(var(--color-background));
+    background: var(--gradient-background);
+  }
+
+  :root {
+  --spaced-section: 5rem;
+
+  --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+  --font-body-style: {{ settings.type_body_font.style }};
+  --font-body-weight: {{ settings.type_body_font.weight }};
+
+  --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+  --font-body-line-height: {{ settings.type_body_line_height }};
+
+  --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+  --font-heading-style: {{ settings.type_header_font.style }};
+  --font-heading-weight: {{ settings.type_header_font.weight }};
+  --font-heading-letter-spacing: {{ settings.type_header_letter_spacing }}em;
+  --font-heading-line-height: {{ settings.type_header_line_height }};
+
+  --font-subtitle-family: {{ settings.type_subtitle_font.family }}, {{ settings.type_subtitle_font.fallback_families }};
+  --font-subtitle-style: {{ settings.type_subtitle_font.style }};
+  --font-subtitle-weight: {{ settings.type_subtitle_font.weight }};
+  --font-subtitle-text-transform: {{ settings.subtitle_text_transform }};
+  --font-subtitle-scale: {{ settings.subtitle_scale | divided_by: 100.0 }};
+
+  --font-heading-hxl-scale: {{ settings.heading_hxl_scale | divided_by: 100.0 }};
+  --font-heading-h0-scale: {{ settings.heading_h0_scale | divided_by: 100.0 }};
+  --font-heading-h1-scale: {{ settings.heading_h1_scale | divided_by: 100.0 }};
+  --font-heading-h2-scale: {{ settings.heading_h2_scale | divided_by: 100.0 }};
+  --font-heading-h3-scale: {{ settings.heading_h3_scale | divided_by: 100.0 }};
+  --font-heading-h4-scale: {{ settings.heading_h4_scale | divided_by: 100.0 }};
+
+  --font-heading-card-family: {{ settings.type_header_font_card.family }}, {{ settings.type_header_font_card.fallback_families }};
+  --font-heading-card-style: {{ settings.type_header_font_card.style }};
+  --font-heading-card-weight: {{ settings.type_header_font_card.weight }};
+  --font-text-card-family: {{ settings.type_text_font_card.family }}, {{ settings.type_text_font_card.fallback_families }};
+  --font-text-card-style: {{ settings.type_text_font_card.style }};
+  --font-text-card-weight: {{ settings.type_text_font_card.weight }};
+
+  --font-heading-card-scale: {{ settings.heading_scale_card | divided_by: 100.0 }};
+  --font-text-card-scale: {{ settings.text_scale_card | divided_by: 100.0 }};
+
+  --font-button-family: {{ settings.type_button_font.family }}, {{ settings.type_button_font.fallback_families }};
+  --font-button-style: {{ settings.type_button_font.style }};
+  --font-button-weight: {{ settings.type_button_font.weight }};
+  --font-button-text-transform: {{ settings.button_text_transform }};
+
+  --font-button-family: {{ settings.type_button_font.family }}, {{ settings.type_button_font.fallback_families }};
+  --font-button-style: {{ settings.type_button_font.style }};
+  --font-button-weight: {{ settings.type_button_font.weight }};
+  --font-button-text-transform: {{ settings.button_text_transform }};
+  --font-button-letter-spacing: 0;
+  --font-subtitle-letter-spacing: 0.04em;
+  --colorGridOverlayOpacity: 0.1;
+  --colorGridOverlay: {{ settings.colors_background_overlay }};
+
+  --font-header-menu-family: {{ settings.type_header_menu_font.family }}, {{ settings.type_header_menu_font.fallback_families }};
+  --font-header-menu-style: {{ settings.type_header_menu_font.style }};
+  --font-header-menu-weight: {{ settings.type_header_menu_font.weight }};
+  --font-header-menu-text-transform: {{ settings.header_menu_text_transform }};
+  --font-header-menu-size: {{ settings.link_size_menu }}px;
+
+  --font-footer-menu-family: {{ settings.type_footer_menu_font.family }}, {{ settings.type_footer_menu_font.fallback_families }};
+  --font-footer-menu-style: {{ settings.type_footer_menu_font.style }};
+  --font-footer-menu-weight: {{ settings.type_footer_menu_font.weight }};
+  --font-footer-link-size: {{ settings.link_size_footer }}px;
+
+  --font-popups-heading-family: {{ settings.type_popups_heading_font.family }}, {{ settings.type_popups_heading_font.fallback_families }};
+  --font-popups-heading-style: {{ settings.type_popups_heading_font.style }};
+  --font-popups-heading-weight: {{ settings.type_popups_heading_font.weight }};
+  --font-popups-text-family: {{ settings.type_popups_text_font.family }}, {{ settings.type_popups_text_font.fallback_families }};
+  --font-popups-text-style: {{ settings.type_popups_text_font.style }};
+  --font-popups-text-weight: {{ settings.type_popups_text_font.weight }};
+  --font-popup-heading-scale: {{ settings.popup_heading_scale | divided_by: 100.0 }};
+  --font-popup-text-scale: {{ settings.popup_text_scale | divided_by: 100.0 }};
+  --font-notification-heading-scale: {{ settings.notification_heading_scale | divided_by: 100.0 }};
+  --font-notification-text-scale: {{ settings.notification_text_scale | divided_by: 100.0 }};
+
+  --dot-background-color: {{ settings.colors_subtitle_dot.red }}, {{ settings.colors_subtitle_dot.green }}, {{ settings.colors_subtitle_dot.blue }};
+  
+  --border-radius-button: {{ settings.button_border_radius }}px;
+
+  --color-badge-sale-background: {{ settings.badge_sale_background_color.red }}, {{ settings.badge_sale_background_color.green }}, {{ settings.badge_sale_background_color.blue }};
+  --color-badge-sale-text: {{ settings.badge_sale_text_color.red }}, {{ settings.badge_sale_text_color.green }}, {{ settings.badge_sale_text_color.blue }};
+  --color-badge-soldout-background: {{ settings.badge_soldout_background_color.red }}, {{ settings.badge_soldout_background_color.green }}, {{ settings.badge_soldout_background_color.blue }};
+  --color-badge-soldout-text: {{ settings.badge_soldout_text_color.red }}, {{ settings.badge_soldout_text_color.green }}, {{ settings.badge_soldout_text_color.blue }};
+  --color-border: {{ settings.color_border.red }}, {{ settings.color_border.green }}, {{ settings.color_border.blue }};
+  --color-background-card: {{ settings.background_card.red }}, {{ settings.background_card.green }}, {{ settings.background_card.blue }};
+  --color-background-card-dark: {{ settings.background_card_dark.red }}, {{ settings.background_card_dark.green }}, {{ settings.background_card_dark.blue }};
+  --color-scheme-toggle: {{ settings.background_scheme_toggle.red }}, {{ settings.background_scheme_toggle.green }}, {{ settings.background_scheme_toggle.blue }};
+  --color-scheme-toggle-text: {{ settings.background_scheme_toggle_text.red }}, {{ settings.background_scheme_toggle_text.green }}, {{ settings.background_scheme_toggle_text.blue }};
+  }
+
+  @media screen and (min-width: 990px) {
+    :root {
+      --spaced-section: 16rem;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+  box-sizing: inherit;
+  }
+
+  html {
+  box-sizing: border-box;
+  font-size: 10px;
+  height: 100%;
+  }
+
+  body {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: 100%;
+  min-height: 100%;
+  margin: 0;
+  font-size: calc(var(--font-body-scale) * 1rem);
+  line-height: 1.5;
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  overflow-x: hidden;
+  }
+{% endstyle %}

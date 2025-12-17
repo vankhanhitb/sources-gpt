@@ -1,0 +1,33 @@
+{%- if settings.cart_recommended_products != blank -%}
+{{ 'cart-drawer-products-recommendation.css' | asset_url | stylesheet_tag }}
+
+<div class="cart-drawer-products-recommendation">
+  <div class="relative flex flex-col">
+    <div class="cart-drawer-products-recommendation__header">
+      <p class="h6">You may also like</p>
+    </div>
+    <div class="relative swiper-show-nav-on-hover">
+      <div class="cart-drawer-products-recommendation__container swiper">
+        <div class="cart-drawer-products-recommendation__wrapper swiper-wrapper">
+          {%- for product in settings.cart_recommended_products -%}
+            <div class="swiper-slide cart-drawer-products-recommendation {% if settings.quickview_hover %}quickview--hover{% endif %}">
+              {%- render 'product-card', 
+                  product_card_product: product, 
+                  show_rating: false,
+                  show_quick_add: true,
+                  media_size: settings.image_ratio,
+                  media_fit: settings.image_fit,
+                  show_secondary_image: settings.show_secondary_image,
+                  show_vendor: settings.show_vendor,
+                  show_desc: settings.show_desc,
+                  show_sku: settings.show_sku 
+              -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}

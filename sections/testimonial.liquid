@@ -1,0 +1,404 @@
+{{ 'section-testimonial.css' | asset_url | stylesheet_tag }}
+
+{%- render "spacing-section" -%}
+
+{%- style -%}
+.testimonials-section {
+  --border-radius-button: {{ section.settings.border_radius | default: 10 }}px;
+}
+{%- endstyle -%}
+ 
+<div class="section-{{ section.id }}-padding testimonials-section color-{{ section.settings.color_scheme }}">
+  <div class="section-testimonials-settings container">
+    {% if section.settings.heading != blank %}
+      <h2 class="testimonials-heading {{ section.settings.heading_size }}">{{- section.settings.heading -}}</h2>
+    {% endif %}
+    <div class="testimonials-slider-wrapper" data-testimonials-section data-section-id="{{ section.id }}">
+      <div class="testimonials-slider-wrapper testimonials-slider-{{ section.id }} swiper preview"
+        data-slider-view="{{ section.settings.slider_view }}"
+        data-slider-view-mobile="{{ section.settings.slider_view_mobile }}"
+        data-slider-gap="{{ section.settings.slider_gap }}"
+        data-slider-gap-mobile="{{ section.settings.slider_gap_mobile }}"
+        data-arrow-show-desktop="{{ section.settings.arrow_show_desktop }}"
+        data-arrow-show-mobile="{{ section.settings.arrow_show_mobile }}"
+      >
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="testimonials-slide swiper-slide {% if section.settings.image_position == 'top' %} testimonials-slide--image-top {% endif %}">
+              <div class="testimonials-slide-top">
+                {% if block.settings.heading != blank %}
+                  <p class="testimonials-slide-heading">{{ block.settings.heading }}</p>
+                {% endif %}
+                {% if block.settings.stars_count != 0 %}
+                  <div class="testimonials-stars">
+                    {% if section.settings.stars_icon != blank %}
+                      {% for item in (1..block.settings.stars_count) %}
+                        <img src="{{ section.settings.stars_icon | image_url }}" alt="{{ section.settings.stars_icon.alt }}" width="30" height="30" loading="lazy">
+                      {% endfor %}
+                    {% else %}   
+                      <svg class="icon icon-star icon--small" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0.5L10.0784 5.63932L15.6085 6.02786L11.3629 9.59268L12.7023 14.9721L8 12.036L3.29772 14.9721L4.63706 9.59268L0.391548 6.02786L5.92159 5.63932L8 0.5Z" fill="currentColor"></path>
+                      </svg>
+                      <svg class="icon icon-star icon--small" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0.5L10.0784 5.63932L15.6085 6.02786L11.3629 9.59268L12.7023 14.9721L8 12.036L3.29772 14.9721L4.63706 9.59268L0.391548 6.02786L5.92159 5.63932L8 0.5Z" fill="currentColor"></path>
+                      </svg>
+                      <svg class="icon icon-star icon--small" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0.5L10.0784 5.63932L15.6085 6.02786L11.3629 9.59268L12.7023 14.9721L8 12.036L3.29772 14.9721L4.63706 9.59268L0.391548 6.02786L5.92159 5.63932L8 0.5Z" fill="currentColor"></path>
+                      </svg>
+                      <svg class="icon icon-star icon--small" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0.5L10.0784 5.63932L15.6085 6.02786L11.3629 9.59268L12.7023 14.9721L8 12.036L3.29772 14.9721L4.63706 9.59268L0.391548 6.02786L5.92159 5.63932L8 0.5Z" fill="currentColor"></path>
+                      </svg>
+                      <svg class="icon icon-star icon--small" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 0.5L10.0784 5.63932L15.6085 6.02786L11.3629 9.59268L12.7023 14.9721L8 12.036L3.29772 14.9721L4.63706 9.59268L0.391548 6.02786L5.92159 5.63932L8 0.5Z" fill="currentColor"></path>
+                      </svg>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <p class="testimonials-slide-text">
+                    <span class="testimonials-slide-text--content">{{ block.settings.text }}</span>
+                  </p>
+                {% endif %}
+              </div>
+              <div class="testimonials-slide-bottom">
+                {%- if block.settings.author_image != blank -%}
+                  {{- block.settings.author_image | image_url: width: 90 | image_tag: loading: 'lazy', class: 'testimonial-author--image'  -}}
+                {%- endif -%}		
+                {% if block.settings.author_date != blank %}
+                  <p class="testimonials-slide-author">
+                    <span class="testimonials-slide-author--name">{{ block.settings.author_date }}</span>
+                    {% if block.settings.author_verified != blank %}
+                      <span class="testimonials-slide-author--verified">{{ block.settings.author_verified }}</span>
+                    {% endif %}
+                  </p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="testimonials-btn-prev-{{ section.id }} swiper-button-prev testimonials-btn-prev small-hide">
+          {%- render 'icon-caret-left' -%}
+        </div>
+        <div class="testimonials-btn-next-{{ section.id }} swiper-button-next testimonials-btn-next small-hide">
+          {%- render 'icon-caret-right' -%}
+        </div>
+        <div class="testimonials-pagination-{{ section.id }} testimonials-pagination swiper-pagination"></div>
+      </div>
+    </div>
+    {% if section.settings.button != blank %}
+      <a href="{{ section.settings.button_url }}" class="button testimonial--button button--arrow button--primary">
+          <span>
+            {{ section.settings.button }}
+          </span>
+          <span>
+            {% render 'icon-button-arrow'%}
+          </span>
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<script src="{{ 'testimonial.js' |  asset_url }}" defer></script>
+
+{% schema %}
+  {
+    "name": "Testimonial",
+    "class": "scroll-section",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "default": "scheme-1",
+        "label": "t:sections.all.color_scheme.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.heading.label"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "t:sections.all.heading.label",
+        "default": "Our customers tell it better than we do!"
+      },
+      {
+        "type": "select",
+        "id": "heading_size",
+        "options": [
+          {
+            "value": "h4",
+            "label": "t:sections.all.heading_size.options__1.label"
+          },
+          {
+            "value": "h3",
+            "label": "t:sections.all.heading_size.options__2.label"
+          },
+          {
+            "value": "h2",
+            "label": "t:sections.all.heading_size.options__3.label"
+          },
+          {
+            "value": "h1",
+            "label": "t:sections.all.heading_size.options__4.label"
+          },
+          {
+            "value": "h0",
+            "label": "t:sections.all.heading_size.options__5.label"
+          },
+          {
+            "value": "hxl",
+            "label": "t:sections.all.heading_size.options__6.label"
+          }
+        ],
+        "default": "h2",
+        "label": "t:sections.all.heading_size.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.testimonial.settings.block_setting.label"
+      },
+      {
+        "type": "range",
+        "id": "border_radius",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "t:sections.testimonial.settings.block_setting.border.border_radius.label",
+        "default": 10
+      },
+      {
+        "type": "select",
+        "id": "image_position",
+        "options": [
+          {
+            "value": "top",
+            "label": "t:sections.testimonial.settings.block_setting.image_position.options__1.label"
+          },
+          {
+            "value": "bottom",
+            "label": "t:sections.testimonial.settings.block_setting.image_position.options__2.label"
+          }
+        ],
+        "default": "bottom",
+        "label": "t:sections.testimonial.settings.block_setting.image_position.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.testimonial.settings.slide_setting.label"
+      },
+      {
+        "type": "range",
+        "id": "slider_view",
+        "min": 1,
+        "max": 5,
+        "step": 0.2,
+        "label": "t:sections.testimonial.settings.slide_setting.slide_per_view.label",
+        "default": 4.2
+      },
+      {
+        "type": "range",
+        "id": "slider_view_mobile",
+        "min": 1,
+        "max": 3,
+        "step": 0.2,
+        "label": "t:sections.testimonial.settings.slide_setting.slide_per_view_mobile.label",
+        "default": 1.2
+      },
+      {
+        "type": "range",
+        "id": "slider_gap",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.testimonial.settings.slide_setting.slide_gap.label",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "slider_gap_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.testimonial.settings.slide_setting.slide_gap_mobile.label",
+        "default": 20
+      },
+      {
+        "type": "checkbox",
+        "id": "arrow_show_desktop",
+        "label": "t:sections.testimonial.settings.slide_setting.arrow_show_desktop.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "arrow_show_mobile",
+        "label": "t:sections.testimonial.settings.slide_setting.arrow_show_mobile.label",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.button.header_button.content"
+      },
+      {
+        "type": "text",
+        "id": "button",
+        "label": "t:sections.all.button.button_label.label",
+        "default": "t:sections.all.button.button_label.view_all"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "t:sections.all.button.button_link.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.section-margin.header.content"
+      },
+      {
+        "type": "range",
+        "id": "margin_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 36,
+        "label": "t:sections.all.section-margin.margin_top.label"
+      },
+      {
+        "type": "range",
+        "id": "margin_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 36,
+        "label": "t:sections.all.section-margin.margin_bottom.label"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.section-padding.header.content"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 0,
+        "label": "t:sections.all.section-padding.padding_top.label"
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 0,
+        "label": "t:sections.all.section-padding.padding_bottom.label"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "t:sections.testimonial.blocks.testimonial_item.name",
+        "settings": [
+          {
+            "type": "range",
+            "id": "stars_count",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "label": "t:sections.testimonial.blocks.testimonial_item.settings.stars_count.label",
+            "default": 5
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.all.heading.label"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "t:sections.testimonial.blocks.testimonial_item.settings.text.label"
+          },
+          {
+            "type": "text",
+            "id": "author_date",
+            "label": "t:sections.testimonial.blocks.testimonial_item.settings.author_date.label"
+          },
+          {
+            "type": "text",
+            "id": "author_verified",
+            "default": "t:sections.testimonial.blocks.testimonial_item.settings.author_verified.default",
+            "label": "t:sections.testimonial.blocks.testimonial_item.settings.author_verified.label"
+          },
+          {
+            "type": "image_picker",
+            "id": "author_image",
+            "label": "t:sections.testimonial.blocks.testimonial_item.settings.author_image.label"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Testimonial",
+        "blocks": [
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "heading": "I love it! 😍",
+              "text": "I was initially hesitant to switch from my usual brand to this new one, but I'm so glad I did! This product has exceeded my expectations. It's not only affordable but also incredibly efficient. The quality is top-notch, and it's user-friendly.",
+              "author_date": "Cathrine"
+            }
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

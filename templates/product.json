@@ -1,0 +1,324 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "vendor_url": ""
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "sku_cbWhqB": {
+          "type": "sku",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "description": " "
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_quantity": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "pickup_availability": {
+          "type": "pickup_availability",
+          "settings": {}
+        },
+        "inventory_xiMJED": {
+          "type": "inventory",
+          "settings": {
+            "color_scheme": "colored",
+            "text": "Upgrade your setup with this all-in-one setup, available now in limited quantities.",
+            "toggle_type": "read_more",
+            "popup_heading": "Popup Title",
+            "popup_text": "Popup description",
+            "page": ""
+          }
+        },
+        "advantage_2": {
+          "type": "advantage",
+          "settings": {
+            "color_scheme": "colored",
+            "heading": "Shipping World-Wide",
+            "text": "",
+            "toggle_type": "read_more",
+            "popup_heading": "Popup Title",
+            "popup_text": "Popup description",
+            "page": ""
+          }
+        },
+        "advantage_UwmjUG": {
+          "type": "advantage",
+          "settings": {
+            "color_scheme": "colored",
+            "heading": "User Guide",
+            "text": "",
+            "toggle_type": "read_more",
+            "popup_heading": "Popup Title",
+            "popup_text": "Popup description",
+            "page": ""
+          }
+        },
+        "advantage_AxQAPx": {
+          "type": "advantage",
+          "settings": {
+            "color_scheme": "colored",
+            "heading": "Return Policy",
+            "text": "Return within 30-days.",
+            "toggle_type": "read_more",
+            "popup_heading": "Return Policy",
+            "popup_text": "Return Policy",
+            "page": "helpcentre"
+          }
+        },
+        "note": {
+          "type": "note",
+          "settings": {
+            "heading": "Some heading",
+            "text": "Some text"
+          }
+        },
+        "promo_banner": {
+          "type": "promo_banner",
+          "settings": {
+            "background_color": "#ff6c2f",
+            "text": "Text for promo banner",
+            "text_color": "#ffffff",
+            "link_text": "Link for promo banner",
+            "link_url": "",
+            "link_color": "#ffd875"
+          }
+        },
+        "about_1": {
+          "type": "about",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "complementary_Dn3KPU": {
+          "type": "complementary",
+          "settings": {
+            "heading_complementary": "Some heading",
+            "subheading_complementary": "Some text",
+            "product_list_limit": 3,
+            "columns_mobile_2": "2",
+            "image_ratio": "square",
+            "card_image_fit": "cover",
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "show_desc": false,
+            "show_sku": false
+          }
+        },
+        "about_2": {
+          "type": "about",
+          "settings": {
+            "heading": "Characteristics"
+          }
+        },
+        "floated_form": {
+          "type": "floated_form",
+          "settings": {}
+        },
+        "banner": {
+          "type": "banner",
+          "settings": {
+            "background_color": "#ff6c2f",
+            "heading": "Some heading",
+            "heading_color": "#ffffff",
+            "text": "",
+            "text_color": "#ffffff"
+          }
+        },
+        "related_product": {
+          "type": "related_product",
+          "settings": {
+            "description": "2 Days Delivery"
+          }
+        },
+        "tags_dNmk99": {
+          "type": "tags",
+          "settings": {}
+        },
+        "recommendation_UBywMK": {
+          "type": "recommendation",
+          "settings": {
+            "heading_recommendation": "Some heading",
+            "subheading_recommendation": "Some text",
+            "products_limit_recommended": 6,
+            "columns_mobile_1": "1",
+            "image_ratio": "square",
+            "card_image_fit": "cover",
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "show_desc": false,
+            "show_sku": false
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "rating",
+        "title",
+        "sku_cbWhqB",
+        "price",
+        "description",
+        "variant_picker",
+        "buy_buttons",
+        "pickup_availability",
+        "inventory_xiMJED",
+        "advantage_2",
+        "advantage_UwmjUG",
+        "advantage_AxQAPx",
+        "note",
+        "promo_banner",
+        "about_1",
+        "complementary_Dn3KPU",
+        "about_2",
+        "floated_form",
+        "banner",
+        "related_product",
+        "tags_dNmk99",
+        "recommendation_UBywMK"
+      ],
+      "settings": {
+        "desktop_alignment": "left",
+        "image_fit": "cover",
+        "enable_autoheight": false,
+        "heading_description": "About",
+        "heading_size_description": "h2"
+      }
+    },
+    "collapsible_content_X39ete": {
+      "type": "collapsible-content",
+      "blocks": {
+        "accordion_QRLMm8": {
+          "type": "accordion",
+          "settings": {
+            "question": "Some title",
+            "answer": "<p>Some description</p>",
+            "opened": true
+          }
+        },
+        "accordion_NyQDHV": {
+          "type": "accordion",
+          "settings": {
+            "question": "Some title",
+            "answer": "<p>Some description</p>",
+            "opened": false
+          }
+        },
+        "accordion_K76Gdb": {
+          "type": "accordion",
+          "settings": {
+            "question": "Some title",
+            "answer": "<p>Some description</p>",
+            "opened": false
+          }
+        }
+      },
+      "block_order": [
+        "accordion_QRLMm8",
+        "accordion_NyQDHV",
+        "accordion_K76Gdb"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h3",
+        "text": ""
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "background-1",
+        "heading": "Related Products",
+        "link": "Explore",
+        "products_limit": 6,
+        "columns_mobile": "1",
+        "image_ratio": "square",
+        "image_fit": "cover",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_desc": false,
+        "show_sku": false,
+      }
+    },
+    "featured-blog": {
+      "type": "featured-blog",
+      "settings": {
+        "color_scheme": "background-2",
+        "color_scheme_card": "background-2",
+        "subheading": "",
+        "heading": "Latest Articles",
+        "heading_size": "h2",
+        "post_layout": "column",
+        "image_width": "medium",
+        "image_fit": "contain",
+        "icon_background": "background-2",
+        "blog": "news",
+        "post_limit": 3,
+        "post_limit_mobile": 3,
+        "show_image": true,
+        "show_tags": false,
+        "show_date": false,
+        "show_author": false,
+        "show_excerpt": false,
+        "show_view_all": true,
+        "show_view_all_mobile": true,
+        "button_label": "Button label",
+        "button_style": "secondary",
+      }
+    },
+    "171462858563f840a7": {
+      "type": "apps",
+      "settings": {
+        "include_margins": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collapsible_content_X39ete",
+    "product-recommendations",
+    "featured-blog",
+    "171462858563f840a7"
+  ]
+}

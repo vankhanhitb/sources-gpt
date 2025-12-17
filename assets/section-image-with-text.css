@@ -1,0 +1,103 @@
+.image-with-text__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.image-with-text__container.image-right {
+  direction: rtl;
+}
+
+.image-with-text__container.image-right > * {
+  direction: ltr;
+}
+
+.image-with-text__media {
+  width: 100%;
+  display: flex;
+  margin: 0 auto;
+}
+
+.image-with-text__media .image-overlap__image-1:not(:last-child),
+.image-with-text__media .image-with-text__placeholder-1:not(:last-child) {
+  position: relative;
+  z-index: 1;
+  margin-top: 45px;
+}
+
+.image-with-text__media .image-overlap__image-2,
+.image-with-text__media .image-with-text__placeholder-2 {
+  margin-inline-end: -45px;
+  transform: translate(-45px);
+}
+
+.image-with-text__media .image-overlap__image,
+.image-with-text__media .image-with-text__placeholder {
+  flex: 1 0 50%;
+}
+
+.image-with-text__img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--border-radius-button);
+}
+
+.image-with-text__placeholder {
+  width: 100%;
+  padding-top: 66%;
+  border-radius: var(--border-radius-button);;
+}
+
+.image-with-text__subheading {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground-secondary));
+  margin: 0 0 16px;
+}
+
+.image-with-text__title {
+  margin: 0 0 16px;
+  color: rgb(var(--color-foreground-title));
+}
+
+.image-with-text__text {
+  margin-bottom: 24px;
+}
+
+.image-with-text__placeholder-1,
+.image-with-text__placeholder-2 {
+  max-width: 300px;
+  height: auto;
+  background: rgb(var(--color-foreground), .2);
+}
+
+@media screen and (min-width: 990px) {
+  .image-with-text__content {
+    max-width: 640px;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .image-with-text__text {
+    max-width: 70%;
+  } 
+}
+
+@media (max-width: 989px) {
+  .image-with-text__container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .image-with-text__media .image-overlap__image-1:not(:last-child),
+  .image-with-text__media .image-with-text__placeholder-1:not(:last-child) {
+    margin-top: 26px;
+  }
+}
+

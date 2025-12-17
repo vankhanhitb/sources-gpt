@@ -1,0 +1,132 @@
+{{ 'best-sell-product.css' | asset_url | stylesheet_tag }}
+
+{%- render "spacing-section" -%}
+
+<div class="products-list section-{{ section.id }}-padding">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="categories-list__heading h2">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+    <div class="products-slider__swiper swiper swiper-products-slider" 
+      data-arrow="{{ section.settings.show_arrows }}" 
+      data-item="{{ section.settings.item_per_view }}"
+      data-autoplay="{{ section.settings.auto_play }}"
+    >
+      <div class="swiper-wrapper">
+        {%- if section.settings.product_list != blank -%}
+          {%- for product in section.settings.product_list -%}
+            <div class="products-list__item swiper-slide {% if settings.quickview_hover %}quickview--hover{% endif %}">
+              {% render 'product-card',
+                product_card_product: product,
+                media_size: settings.image_ratio,
+                media_fit: settings.image_fit,
+                show_secondary_image: settings.show_secondary_image,
+                show_vendor: settings.show_vendor,
+                show_desc: settings.show_desc,
+                show_sku: settings.show_sku,
+                section_id: section.id
+              %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+            {%- for product_item in (1..6) -%}
+              <div class="products-list__item swiper-slide">{% render 'product-card-placeholder', media_size: 'square' %}</div>
+            {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_arrows == true -%}
+        <div class="swiper-button-next">
+          {%- render 'icon-caret-right' -%}
+        </div>
+        <div class="swiper-button-prev">
+          {%- render 'icon-caret-left' -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'best-sell-product.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "t:sections.best-sell-product.name",
+  "tag": "section",
+  "class": "products-list-section scroll-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.best-sell-product.settings.heading.label",
+      "default": "Some heading"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.best-sell-product.settings.slide_setting.label",
+      "info": "t:sections.best-sell-product.settings.slide_setting.info"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Product List",
+      "limit": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "default": true,
+      "label": "t:sections.best-sell-product.settings.slide_setting.show_arrows.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_play",
+      "default": false,
+      "label": "t:sections.best-sell-product.settings.slide_setting.auto_play.label"
+    },
+    {
+      "type": "range",
+      "id": "item_per_view",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "t:sections.best-sell-product.settings.slide_setting.item_per_view.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "t:sections.best-sell-product.name"
+    }
+  ]
+}
+{% endschema %}

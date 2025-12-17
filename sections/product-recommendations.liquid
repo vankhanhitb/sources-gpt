@@ -1,0 +1,203 @@
+<link
+  rel="stylesheet"
+  href="{{ 'component-badge.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+<link
+  rel="stylesheet"
+  href="{{ 'component-card.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+<link
+  rel="stylesheet"
+  href="{{ 'component-price.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+<link
+  rel="stylesheet"
+  href="{{ 'section-product-recommendations.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+
+<noscript>{{ 'component-badge.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-card.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-price.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>
+  {{- 'section-product-recommendations.css' | asset_url | stylesheet_tag -}}
+</noscript>
+
+{%- if settings.quickview_show or settings.add_to_cart_enabled -%}
+  {% comment %}theme-check-disable AssetPreload{% endcomment %}
+  <link
+    rel="preload"
+    href="{{ 'section-main-product.css' | asset_url }}"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  {% comment %}theme-check-disable AssetPreload{% endcomment %}
+  <link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}" media="all">
+  {% comment %}theme-check-disable AssetPreload{% endcomment %}
+  <link
+    rel="preload"
+    href="{{ 'quick-add.css' | asset_url }}"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  {% comment %}theme-check-disable AssetPreload{% endcomment %}
+
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if settings.quickview_show == false and settings.show_color_swatch -%}
+  {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+{%- render "spacing-section" -%}
+
+<product-recommendations
+  class="product-recommendations section-{{ section.id }}-padding color-{{ section.settings.color_scheme }}"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}"
+>
+	<div class="container">
+		<div class="product-recommendations__item">
+			{%- if section.settings.heading != blank -%}
+				<h2 class="product-recommendations__heading h2 title--section">
+					{{ section.settings.heading }}
+				</h2>
+			{% endif %}
+			{% if recommendations.performed and recommendations.products_count > 0 %}
+        <div class="product-recommendations--wrapper swiper">
+          <div class="product-recommendations__list swiper-wrapper product-recommendations__list-{{ section.settings.columns_mobile }}-mobile" role="list">
+            {% for recommendation in recommendations.products limit: section.settings.products_limit %}
+              <div class="collection-product-card swiper-slide product-recommendations__product quickview{%- if settings.quickview_hover -%}--hover{% endif %}">
+                {% render 'product-card',
+                  product_card_product: recommendation,
+                  media_size: settings.image_ratio,
+                  media_fit: settings.image_fit,
+                  show_secondary_image: settings.show_secondary_image,
+                  show_vendor: settings.show_vendor,
+                  show_desc: settings.show_desc,
+                  show_sku: settings.show_sku,
+                  section_id: section.id
+                %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+			{% endif %}
+		</div>
+	</div>
+</product-recommendations>
+
+<script src="{{ 'product-recommendations.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.product-recommendations.name",
+  "tag": "section",
+  "class": "spaced-section section-product-recommendations no-js-hidden scroll-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.product-recommendations.settings.paragraph__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "default": "Check Out These Related Products",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "link",
+      "default": "Explore",
+      "label": "t:sections.product-recommendations.settings.link.label"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "t:sections.product-recommendations.settings.products_limit.label"
+    },
+		{
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "t:sections.all.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    {%- if section.settings.padding_top != blank -%}
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    {%- endif -%}
+    {%- if section.settings.padding_bottom != blank -%}
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    {%- endif -%}
+    {%- if section.settings.margin_top != blank -%}
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+    {%- endif -%}
+    {%- if section.settings.margin_bottom != blank -%}
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      {%- if section.settings.padding_top != blank -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      {%- endif -%}
+      {%- if section.settings.padding_bottom != blank -%}
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      {%- endif -%}
+      {%- if section.settings.margin_top != blank -%}
+      margin-top: {{ section.settings.margin_top }}px;
+      {%- endif -%}
+      {%- if section.settings.margin_bottom != blank -%}
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+      {%- endif -%}
+    }
+  }
+{%- endstyle -%}

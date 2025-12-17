@@ -1,0 +1,15 @@
+{{ 'cart-progress-bar.css' | asset_url | stylesheet_tag }}
+<cart-progress-bar class="cart-progress"
+  data-goal="{{ settings.progress_goal_amount | default: 100 }}"
+  data-cart-total="{{ cart.total_price | divided_by: 100.0 }}"
+  data-message-before="{{ settings.progress_message_before }}"
+  data-message-after="{{ settings.progress_message_after }}"
+>
+  <div id="cart-progress-bar">
+    <div class="cart-progress__bar">
+      <div class="cart-progress__fill"></div>
+    </div>
+    <p class="cart-progress__text"></p>
+  </div>
+  </cart-progress-bar>
+<script src="{{ 'cart-progress-bar.js' | asset_url }}" defer></script>

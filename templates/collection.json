@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "color_scheme": "dark",
+        "layout": "overlay",
+        "image": "featured_image",
+        "show_collection_description": false,
+        "show_collection_image": true,
+        "opacity_overlay": 0,
+        "opacity_overlay_mobile": 0.7
+      }
+    },
+    "slideshow_q3NHB3": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_xYWHRE": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "background-3",
+            "subheading": "Subheading",
+            "heading": "Some heading",
+            "description": "Some description",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "slide_gVWUHN": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "background-3",
+            "subheading": "Subheading",
+            "heading": "Some heading",
+            "description": "Some description",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "",
+            "overlay_opacity": 0.5
+          }
+        }
+      },
+      "block_order": [
+        "slide_xYWHRE",
+        "slide_gVWUHN"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": false,
+        "height": "16\/9",
+        "enable_autoplay": false,
+        "slide_duration": 5,
+        "controls_color_scheme": "light"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 20,
+        "columns_mobile": "1",
+        "image_ratio": "portrait",
+        "image_fit": "cover",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_desc": false,
+        "show_sku": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "slideshow_q3NHB3",
+    "product-grid"
+  ]
+}

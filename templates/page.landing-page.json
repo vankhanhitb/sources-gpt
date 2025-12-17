@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner_K7fap7": {
+      "type": "image-banner",
+      "settings": {
+        "full_width": true,
+        "color_scheme": "scheme-1",
+        "subheading": "Subheading",
+        "heading": "<p>Some header for your landing page<\/p>",
+        "text_information": "Lorem ipsum for your landing page to describe what it is.",
+        "text_align": "left",
+        "show_view_all": true,
+        "button_label": "Shop now",
+        "button_style": "primary",
+        "button_link": "",
+        "image_ratio": "adapt",
+        "opacity_overlay": 0.5
+      }
+    },
+    "slideshow_pW7Aig": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_DMRxiM": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "subheading": "Subheading",
+            "heading": "Some heading",
+            "description": "Some description",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_Kxyf3y": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-3",
+            "subheading": "Subheading",
+            "heading": "Some heading",
+            "description": "Some description",
+            "show_button": true,
+            "button_style": "primary",
+            "button_label": "Explore Our Store",
+            "button_link": "",
+            "overlay_opacity": 0.5
+          }
+        }
+      },
+      "block_order": [
+        "slide_DMRxiM",
+        "slide_Kxyf3y"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "height": "16\/9",
+        "enable_autoplay": false,
+        "slide_duration": 5,
+        "controls_color_scheme": "light"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "image_banner_K7fap7",
+    "slideshow_pW7Aig",
+    "main"
+  ]
+}

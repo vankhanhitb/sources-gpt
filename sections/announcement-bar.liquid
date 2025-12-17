@@ -1,0 +1,81 @@
+{%- if section.settings.show_announce -%}
+<style>
+	:root {
+		--announcement-height: {{ section.settings.height_mobile }}px;
+	}
+	@media screen and (min-width: 765px) {
+		:root {
+			--announcement-height: {{ section.settings.height }}px;
+		}
+	}
+</style>
+
+<div class="announcement-bar color-{{ section.settings.color_scheme }}" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
+	{%- if section.settings.text != blank -%}
+		<div class="announcement-bar__message">
+			{%- if section.settings.image != blank -%}
+				<figure class="announcement-bar__image">
+					{{ section.settings.image | image_url: width: section.settings.image.width | image_tag:
+						loading: 'lazy',
+						class: "motion-reduce media--first",
+						widths: '25, 50, 75'
+					}}
+				</figure>
+			{%- endif -%}
+			<div class="announcement-bar__text">{{ section.settings.text }}</div>
+		</div>
+	{%- endif -%}
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+	"name": "t:sections.announcement-bar.name",
+	"class": "section-announcement",
+	"settings": [
+		{
+			"type": "checkbox",
+			"id": "show_announce",
+			"default": false,
+			"label": "t:sections.announcement-bar.settings.show_announce.label"
+		},
+		{
+			"type": "range",
+			"id": "height",
+			"min": 40,
+			"max": 100,
+			"step": 5,
+			"default": 40,
+			"label": "t:sections.announcement-bar.settings.height.label"
+		},
+		{
+			"type": "range",
+			"id": "height_mobile",
+			"min": 40,
+			"max": 100,
+			"step": 5,
+			"default": 40,
+			"label": "t:sections.announcement-bar.settings.height_mobile.label"
+		},
+		{
+			"type": "color_scheme",
+			"id": "color_scheme",
+			"default": "scheme_4",
+			"label": "t:sections.announcement-bar.settings.color_scheme.label"
+
+		},
+		{
+			"type": "richtext",
+			"id": "text",
+			"default": "<p>Shock Sale on Now! Save up to 65% off storewide.</p>",
+			"label": "t:sections.announcement-bar.settings.text.label"
+		},
+		{
+			"type": "image_picker",
+			"id": "image",
+			"label": "t:sections.announcement-bar.settings.image.label",
+			"info": "t:sections.announcement-bar.settings.image.info"
+		}
+	]
+}
+{% endschema %}

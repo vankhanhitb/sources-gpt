@@ -1,0 +1,265 @@
+.slideshow__swiper {
+  border-radius: var(--border-radius-button);
+  overflow: hidden;
+}
+
+.slideshow__swiper--full-width {
+  border-radius: 0;
+}
+
+.slideshow__slide {
+  position: relative;
+  display: flex;
+  height: auto;
+}
+
+.slideshow__image {
+  position: absolute;
+  inset: 0;
+}
+
+.slideshow__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.slideshow .media {
+  position: absolute;
+  inset: 0;
+}
+
+.slideshow__content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 3.2rem;
+  max-width: 51.7rem;
+  z-index: 3;
+}
+
+@media screen and (min-width: 1200px) {
+  .slideshow__content-wrapper {
+    padding: 6rem;
+  }
+
+  .slideshow__content-wrapper {
+    padding-bottom: 8rem;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  .slideshow__content-wrapper {
+    padding: 8rem;
+  }
+}
+
+.slideshow__navigation {
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  z-index: 3;
+}
+
+@media screen and (min-width: 990px) {
+  .slideshow__navigation {
+    right: 6rem;
+    left: unset;
+    bottom: 6rem;
+    justify-content: flex-start;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  .slideshow__navigation {
+    right: 8rem;
+    bottom: 8rem;
+  }
+}
+
+.slideshow__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(var(--color-overlay));
+  z-index: 2;
+}
+
+.slideshow__title {
+  margin: 0;
+  margin-bottom: 1.6rem;
+}
+
+.slideshow__description {
+  margin: 0;
+  max-width: 40rem;
+}
+
+.slideshow__button {
+  margin-top: 3.2rem;
+}
+
+.slideshow__text-left-center {
+  align-items: center;
+}
+
+.slideshow__text-center-center,
+.slideshow__text-center-bottom,
+.slideshow__text-center-center .slideshow__content-wrapper,
+.slideshow__text-center-bottom .slideshow__content-wrapper {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slideshow__text-center-bottom {
+  align-items: flex-end;
+}
+
+.slideshow__text-right-center {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.slideshow__text-right-bottom {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+/* Animation classes for slideshow text elements */
+.slideshow__subheading.animate,
+.slideshow__title.animate,
+.slideshow__description.animate,
+.slideshow__button.animate {
+  animation-fill-mode: both;
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Position-based animations */
+div[class*="slideshow__text-left-"] .slideshow__subheading.animate {
+  animation-name: leftToRight;
+  animation-delay: 0.1s;
+}
+
+div[class*="slideshow__text-left-"] .slideshow__title.animate {
+  animation-name: leftToRight;
+  animation-delay: 0.2s;
+}
+
+div[class*="slideshow__text-left-"] .slideshow__description.animate {
+  animation-name: leftToRight;
+  animation-delay: 0.3s;
+}
+
+div[class*="slideshow__text-left-"] .slideshow__button.animate {
+  animation-name: leftToRight;
+  animation-delay: 0.4s;
+}
+
+div[class*="slideshow__text-center-"] .slideshow__subheading.animate {
+  animation-name: bottomToTop;
+  animation-delay: 0.1s;
+}
+
+div[class*="slideshow__text-center-"] .slideshow__title.animate {
+  animation-name: bottomToTop;
+  animation-delay: 0.2s;
+}
+
+div[class*="slideshow__text-center-"] .slideshow__description.animate {
+  animation-name: bottomToTop;
+  animation-delay: 0.3s;
+}
+
+div[class*="slideshow__text-center-"] .slideshow__button.animate {
+  animation-name: bottomToTop;
+  animation-delay: 0.4s;
+}
+
+div[class*="slideshow__text-right-"] .slideshow__subheading.animate {
+  animation-name: rightToLeft;
+  animation-delay: 0.1s;
+}
+
+div[class*="slideshow__text-right-"] .slideshow__title.animate {
+  animation-name: rightToLeft;
+  animation-delay: 0.2s;
+}
+
+div[class*="slideshow__text-right-"] .slideshow__description.animate {
+  animation-name: rightToLeft;
+  animation-delay: 0.3s;
+}
+
+div[class*="slideshow__text-right-"] .slideshow__button.animate {
+  animation-name: rightToLeft;
+  animation-delay: 0.4s;
+}
+
+@media screen and (min-width: 1200px) {
+  .slideshow__button {
+    margin-top: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+
+  .slideshow__text-left-center,
+  .slideshow__text-right-center,
+  .slideshow__text-right-bottom,
+  .slideshow__text-left-center .slideshow__content-wrapper,
+  .slideshow__text-right-center .slideshow__content-wrapper,
+  .slideshow__text-right-bottom .slideshow__content-wrapper {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@keyframes bottomToTop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes leftToRight {
+  0% {
+    opacity: 0;
+    transform: translate(-100%, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes rightToLeft {
+  0% {
+    opacity: 0;
+    transform: translate(100%, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
